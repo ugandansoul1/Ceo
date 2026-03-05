@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CEO SMITH NET | premium VPNs & unlocked software</title>
+  <!-- Fonts & Icons (Font Awesome 6) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- PRELOADER STYLES ----- */
+    #preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #030614; /* deep navy */
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+    }
+    #preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-content {
+      text-align: center;
+      animation: fadeInScale 1.2s infinite alternate ease-in-out;
+    }
+    .preloader-logo {
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: 6px;
+      background: linear-gradient(145deg, #fff, #96d0ff, #2a80e6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 20px #2a80e6;
+      animation: glowPulse 2s infinite;
+    }
+    .preloader-spinner {
+      width: 70px;
+      height: 70px;
+      border: 5px solid rgba(42,128,230,0.2);
+      border-top: 5px solid #2a80e6;
+      border-right: 5px solid #00d4ff;
+      border-bottom: 5px solid #2a80e6;
+      border-radius: 50%;
+      margin: 0 auto 1.5rem;
+      animation: spin 1.2s infinite linear;
+      box-shadow: 0 0 30px #2a80e6;
+    }
+    .preloader-tagline {
+      color: #a0b9e0;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      font-weight: 300;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes glowPulse {
+      0% { text-shadow: 0 0 10px #2a80e6, 0 0 20px #2a80e6; }
+      100% { text-shadow: 0 0 30px #00d4ff, 0 0 60px #2a80e6; }
+    }
+    @keyframes fadeInScale {
+      0% { transform: scale(0.98); opacity: 0.8; }
+      100% { transform: scale(1.02); opacity: 1; }
+    }
+
+    /* ----- REST OF THE STYLES (same as before) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #fff;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0f1e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a80e6;
+      border-radius: 10px;
+    }
+
+    /* section base with background image + overlay */
+    .section {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed; /* subtle parallax feel */
+      isolation: isolate;
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(5, 10, 24, 0.85) 0%, rgba(10, 20, 40, 0.9) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    /* ----- specific background images (royalty‑free unsplash / pexels style) ----- */
+    #hero {
+      background-image: url('https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1934&auto=format&fit=crop'); /* dark data center */
+    }
+
+    #services {
+      background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2070&auto=format&fit=crop'); /* futuristic network */
+    }
+
+    #profile {
+      background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop'); /* creative team */
+    }
+
+    #contact {
+      background-image: url('https://images.unsplash.com/photo-1517433367423-c7e5b0f35086?q=80&w=1935&auto=format&fit=crop'); /* glowing code */
+    }
+
+    /* ---------- animations ---------- */
+    @keyframes glowPulse {
+      0% { text-shadow: 0 0 10px #2a80e6, 0 0 20px #2a80e6; }
+      50% { text-shadow: 0 0 20px #00d4ff, 0 0 40px #00d4ff; }
+      100% { text-shadow: 0 0 10px #2a80e6, 0 0 20px #2a80e6; }
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+    }
+
+    .delay-1 { animation-delay: 0.2s; opacity: 0; animation-fill-mode: forwards; }
+    .delay-2 { animation-delay: 0.4s; opacity: 0; animation-fill-mode: forwards; }
+    .delay-3 { animation-delay: 0.6s; opacity: 0; animation-fill-mode: forwards; }
+
+    /* headings */
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 10vw, 5rem);
+      line-height: 1.1;
+      background: linear-gradient(130deg, #ffffff, #b0e0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+      animation: glowPulse 4s infinite ease-in-out;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 80px;
+      height: 4px;
+      background: #2a80e6;
+      border-radius: 4px;
+    }
+
+    /* header */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+      background: rgba(8, 15, 30, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(42, 128, 230, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #fff, #96d0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .logo span {
+      color: #2a80e6;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+
+    /* navigation links with icons */
+    .nav-links a {
+      color: #eee;
+      margin-left: 2rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-links a i {
+      font-size: 1.1rem;
+      color: #2a80e6;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #2a80e6;
+      color: white;
+    }
+    .nav-links a:hover i {
+      color: #00d4ff;
+      transform: scale(1.1);
+    }
+
+    /* hero */
+    .hero-content {
+      max-width: 800px;
+      margin: 0 0 0 0;
+    }
+    .hero-subtitle {
+      font-size: 1.3rem;
+      color: #ccdeff;
+      margin: 1.5rem 0 2rem;
+      backdrop-filter: blur(4px);
+    }
+    .btn-group {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s;
+      border: 1px solid transparent;
+      backdrop-filter: blur(5px);
+    }
+    .btn-primary {
+      background: #2a80e6;
+      color: white;
+      box-shadow: 0 8px 20px rgba(42, 128, 230, 0.4);
+    }
+    .btn-primary:hover {
+      background: #1e6ac7;
+      transform: scale(1.05);
+      box-shadow: 0 12px 28px rgba(42, 128, 230, 0.7);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: rgba(255,255,255,0.4);
+      color: white;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: #2a80e6;
+    }
+
+    /* services cards */
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 3rem;
+    }
+    .service-card {
+      background: rgba(10, 20, 40, 0.5);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(42, 128, 230, 0.5);
+      border-radius: 32px;
+      padding: 2.2rem 1.8rem;
+      width: 300px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.7);
+      animation: float 6s infinite ease-in-out;
+    }
+    .service-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      border-color: #00d4ff;
+      box-shadow: 0 30px 40px -10px #2a80e6;
+      background: rgba(15, 30, 55, 0.7);
+    }
+    .service-card i {
+      font-size: 3.5rem;
+      color: #2a80e6;
+      margin-bottom: 1.2rem;
+      transition: 0.3s;
+    }
+    .service-card:hover i {
+      color: #00d4ff;
+      transform: rotate(5deg) scale(1.1);
+    }
+    .service-card h3 {
+      font-size: 1.9rem;
+      margin-bottom: 0.8rem;
+    }
+    .service-card p {
+      color: #b0c6e0;
+      font-size: 1rem;
+    }
+
+    /* profile section — replaced avatar with logo */
+    .profile-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+      background: rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(8px);
+      border-radius: 48px;
+      padding: 3rem;
+      border: 1px solid rgba(42,128,230,0.5);
+    }
+    .logo-avatar {
+      flex-shrink: 0;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #0d1a2b, #1a2f44);
+      border: 4px solid #2a80e6;
+      box-shadow: 0 0 40px #2a80e6;
+      animation: glowPulse 5s infinite;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-weight: 800;
+      color: white;
+      transition: 0.3s;
+    }
+    .logo-avatar:hover {
+      transform: scale(1.02);
+      border-color: #00d4ff;
+    }
+    .logo-avatar .big {
+      font-size: 3rem;
+      line-height: 1;
+      background: linear-gradient(145deg, #fff, #96d0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 2px;
+    }
+    .logo-avatar .small {
+      font-size: 1.1rem;
+      background: #2a80e6;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      margin-top: 8px;
+      font-weight: 600;
+      box-shadow: 0 0 15px #2a80e6;
+    }
+    .profile-text h3 {
+      font-size: 2.4rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(145deg, #fff, #9cc9ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .profile-text .ceo-tag {
+      color: #2a80e6;
+      font-weight: 600;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    .profile-text p {
+      font-size: 1.2rem;
+      max-width: 550px;
+      color: #d0e0ff;
+    }
+
+    /* contact */
+    .contact-box {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(8, 15, 30, 0.6);
+      backdrop-filter: blur(16px);
+      border-radius: 50px;
+      padding: 3rem 2rem;
+      text-align: center;
+      border: 1px solid rgba(42,128,230,0.6);
+    }
+    .contact-box h3 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 2rem 0;
+      font-size: 1.3rem;
+      background: rgba(0,0,0,0.3);
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      border: 1px solid #2a80e6;
+      transition: 0.3s;
+    }
+    .contact-item i {
+      color: #00d4ff;
+      font-size: 2.2rem;
+      transition: 0.2s;
+      filter: drop-shadow(0 0 6px #2a80e6);
+    }
+    .contact-item:hover {
+      background: #2a80e6;
+      border-color: white;
+      transform: scale(1.02);
+    }
+    .contact-item:hover i {
+      color: white;
+      transform: scale(1.15);
+    }
+    .contact-item a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .social-icons {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+    .social-icons a {
+      color: white;
+      background: rgba(42,128,230,0.3);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+    .social-icons a:hover {
+      background: #2a80e6;
+      transform: translateY(-6px) scale(1.1);
+      border-color: white;
+      box-shadow: 0 0 20px #2a80e6;
+    }
+    .social-icons a i {
+      transition: 0.2s;
+    }
+    .social-icons a:hover i {
+      transform: scale(1.1);
+    }
+
+    /* footer */
+    .footer {
+      background: #030614;
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #2a80e6;
+      color: #98b1d4;
+    }
+
+    /* mobile tweaks */
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .nav-links a {
+        margin: 0 0.8rem;
+      }
+      .profile-wrapper {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1rem;
+      }
+      h2:after {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .hero-content {
+        text-align: center;
+        margin: 0 auto;
+      }
+      .btn-group {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- PRELOADER ANIMATED -->
+  <div id="preloader">
+    <div class="preloader-content">
+      <div class="preloader-spinner"></div>
+      <div class="preloader-logo">CEO SMITH NET</div>
+      <div class="preloader-tagline">unlock the premium</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT (with navigation icons added) -->
+  <!-- STICKY NAVIGATION (glass) with icons -->
+  <nav class="navbar">
+    <div class="logo">CEO SMITH <span>NET</span></div>
+    <div class="nav-links">
+      <a href="#hero"><i class="fas fa-home"></i> Home</a>
+      <a href="#services"><i class="fas fa-cogs"></i> Services</a>
+      <a href="#profile"><i class="fas fa-user-tie"></i> CEO</a>
+      <a href="#contact"><i class="fas fa-headset"></i> Contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION with background image -->
+  <section id="hero" class="section">
+    <div class="container">
+      <div class="hero-content">
+        <p class="animate-fade-up" style="color:#92c5ff; font-weight:600; letter-spacing:2px;">⚡ PREMIUM DIGITAL ACCESS</p>
+        <h1 class="animate-fade-up delay-1">Unlock the<br>premium world</h1>
+        <p class="hero-subtitle animate-fade-up delay-2">
+          Reliable VPANs • unlocked apps • enterprise software <br> 
+          <span style="color:#2a80e6; font-weight:700;">CEO SMITH NET</span> — your trusted online service provider.
+        </p>
+        <div class="btn-group animate-fade-up delay-3">
+          <a href="#services" class="btn btn-primary"><i class="fas fa-crown" style="margin-right:8px;"></i>Explore services</a>
+          <a href="#contact" class="btn btn-outline"><i class="fas fa-headset"></i> 24/7 support</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES section (VPAN + unlocked apps + software) -->
+  <section id="services" class="section">
+    <div class="container">
+      <h2>what we unlock</h2>
+      <div class="cards-grid">
+        <!-- card 1: VPAN -->
+        <div class="service-card">
+          <i class="fas fa-globe"></i>
+          <h3>VPAN secure</h3>
+          <p>High‑speed virtual private access nodes — global, stealth, and unlimited. Zero logs, full privacy.</p>
+        </div>
+        <!-- card 2: Premium unlocked apps -->
+        <div class="service-card">
+          <i class="fas fa-mobile-alt"></i>
+          <h3>premium apps</h3>
+          <p>Fully unlocked productivity, streaming & creative apps. Regular updates, no jailbreak needed.</p>
+        </div>
+        <!-- card 3: software solutions -->
+        <div class="service-card">
+          <i class="fas fa-laptop-code"></i>
+          <h3>pro software</h3>
+          <p>Windows / macOS / Linux — activated office suites, design tools, and engineering software.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFILE / ABOUT CEO SMITH (with logo instead of photo) -->
+  <section id="profile" class="section">
+    <div class="container">
+      <div class="profile-wrapper">
+        <!-- logo avatar (replaced image) -->
+        <div class="logo-avatar">
+          <div class="big">CSN</div>
+          <div class="small">CEO SMITH NET</div>
+        </div>
+        <div class="profile-text">
+          <h3>Smith R.</h3>
+          <div class="ceo-tag"><i class="fas fa-crown"></i> FOUNDER & CEO</div>
+          <p>“I built CEO SMITH NET to erase boundaries — premium VPANs and unlocked software for everyone. Every solution is tested personally. Our clients get the same high‑end access I’d want for myself.”</p>
+          <p style="margin-top:1.2rem; color:#a0c0ff;"><i class="fas fa-check-circle" style="color:#2a80e6;"></i> 12+ years in cybersecurity & software engineering</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT section with updated email and improved icons -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-box">
+        <h3><i class="fas fa-bolt" style="color:#2a80e6;"></i> get instant access</h3>
+        <p style="margin-bottom:2rem;">One message away from premium digital life</p>
+
+        <!-- email updated to ceosmith53@gmail.com with clickable icon -->
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:ceosmith53@gmail.com">ceosmith53@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-telegram-plane"></i>
+          <a href="#">t.me/ceosmith_net</a>
+        </div>
+
+        <!-- social icons slightly larger, with improved hover -->
+        <div class="social-icons">
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" aria-label="Signal"><i class="fab fa-signal-messenger"></i></a>
+          <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+        <p style="margin-top:2rem; font-size:0.95rem; opacity:0.8;">
+          <i class="fas fa-shield-alt" style="color:#2a80e6;"></i> encrypted & discreet
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- simple footer -->
+  <footer class="footer">
+    <p>© 2025 CEO SMITH NET — premium vpans & unlocked software. All rights reserved.</p>
+    <p style="margin-top:0.5rem; font-size:0.8rem;">#unlockpremium</p>
+  </footer>
+
+  <!-- script to hide preloader after load + smooth scroll -->
+  <script>
+    (function() {
+      // Hide preloader when window is fully loaded (including images)
+      window.addEventListener('load', function() {
+        const preloader = document.getElementById('preloader');
+        if (preloader) {
+          preloader.classList.add('hidden');
+        }
+      });
+
+      // update footer year
+      document.querySelector('.footer p').innerHTML = `© ${new Date().getFullYear()} CEO SMITH NET — premium vpans & unlocked software. All rights reserved.`;
+
+      // smooth scroll for anchor links (optional enhancement)
+      document.querySelectorAll('.nav-links a, .btn').forEach(link => {
+        link.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href && href.startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
